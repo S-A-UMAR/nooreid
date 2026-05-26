@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoorEid - Create Beautiful Eid Wishes</title>
+    <meta name="description" content="Generate personalized, beautiful, and shareable Eid greetings in seconds.">
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
+    <!-- Open Graph / Social Sharing Meta Tags -->
+    <meta property="og:title" content="NoorEid - Create Beautiful Eid Wishes">
+    <meta property="og:description" content="Generate personalized, beautiful, and shareable Eid greetings in seconds.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1590403328405-b0069e2cb928?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+    <meta name="theme-color" content="#D4AF37">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- External Libraries for V2 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Google Analytics Stub -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+</head>
+<body data-theme="luxury" dir="ltr">
+    
+    <!-- Animated Background Elements -->
+    <div class="bg-elements" id="bg-elements">
+        <div class="moon"></div>
+        <div class="lantern" style="left: 10%;"></div>
+        <div class="lantern" style="right: 15%; animation-delay: 1s;"></div>
+    </div>
+
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">NoorEid <i data-lucide="moon"></i></div>
+            <button id="langToggle" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.9rem; margin: 0;">عربي</button>
+        </nav>
+
+        <section class="hero" style="padding-top: 40px; padding-bottom: 20px;">
+            <h1 data-i18n="hero_title">Create Beautiful <br>Eid Wishes in Seconds</h1>
+            <p data-i18n="hero_sub">Share personalized, emotional, and premium Eid greetings with your friends and family.</p>
+        </section>
+
+        <!-- V2 Split Layout: Form on Left, Live Preview on Right -->
+        <section class="split-layout">
+            
+            <!-- Left: Form -->
+            <div class="glass-panel form-side">
+                <h3 style="margin-bottom: 20px; color: var(--accent-color);" data-i18n="form_title">1. Customize Your Wish</h3>
+                <form id="wishForm">
+                    <div class="form-group">
+                        <label for="senderName" data-i18n="label_sender">Your Name</label>
+                        <input type="text" id="senderName" class="form-control" placeholder="e.g. Ahmed" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="receiverName" data-i18n="label_receiver">Receiver's Name (Optional)</label>
+                        <input type="text" id="receiverName" class="form-control" placeholder="e.g. Fatima">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" data-i18n="label_message">Custom Message</label>
+                        <textarea id="message" class="form-control" required>May this Eid bring joy, peace, and prosperity to you and your family. Eid Mubarak!</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="label_theme">2. Choose a Theme</label>
+                        <div class="theme-selector" id="themeSelector">
+                            <div class="theme-btn active" data-theme-value="luxury" data-i18n="theme_luxury">Luxury Gold</div>
+                            <div class="theme-btn" data-theme-value="emerald" data-i18n="theme_emerald">Emerald Islamic</div>
+                            <div class="theme-btn" data-theme-value="neon" data-i18n="theme_neon">Neon Modern</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" id="generateBtn">
+                        <i data-lucide="wand-2" style="width: 18px; display: inline-block; vertical-align: text-bottom; margin-right: 5px;"></i> <span data-i18n="btn_generate">Generate Magic Link</span>
+                    </button>
+                </form>
+
+                <!-- Hidden until generated -->
+                <div class="result-area" id="resultArea" style="display: none; margin-top: 30px;">
+                    <div class="success-banner">
+                        <i data-lucide="check-circle"></i> <span data-i18n="success_msg">Your wish is ready to share!</span>
+                    </div>
+                    
+                    <div class="link-box" id="generatedLink"></div>
+                    
+                    <div class="action-grid">
+                        <button id="copyBtn" class="btn btn-action">
+                            <i data-lucide="copy"></i> <span data-i18n="btn_copy">Copy Link</span>
+                        </button>
+                        <button id="nativeShareBtn" class="btn btn-action">
+                            <i data-lucide="share-2"></i> <span data-i18n="btn_share">Share</span>
+                        </button>
+                        <a id="whatsappBtn" href="#" target="_blank" class="btn btn-action whatsapp">
+                            <i data-lucide="message-circle"></i> WhatsApp
+                        </a>
+                    </div>
+                    
+                    <div class="qr-container">
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;" data-i18n="qr_text">Or scan this QR Code:</p>
+                        <div id="qrcode"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Live Preview -->
+            <div class="preview-side">
+                <h3 style="margin-bottom: 20px; text-align: center; color: var(--text-muted);" data-i18n="live_preview">Live Preview</h3>
+                
+                <!-- Audio Player Toggle -->
+                <button id="audioToggle" class="btn btn-outline" style="position: absolute; top: 0; right: 0; padding: 10px; z-index: 10; border-radius: 50%; width: 45px; height: 45px; margin: 0;">
+                    <i data-lucide="music" style="width: 20px;"></i>
+                </button>
+                <audio id="bgAudio" loop preload="auto">
+                    <!-- Place your halal nasheed here -->
+                    <source src="nasheed.mp3" type="audio/mpeg">
+                </audio>
+
+                <div class="glass-card preview-card" id="previewCard">
+                    <div class="card-noise"></div>
+                    
+                    <!-- Beautiful Arabic Calligraphy SVG (Eid Mubarak) -->
+                    <svg class="calligraphy-svg" viewBox="0 0 500 200" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 250 50 C 270 30, 300 30, 320 50 C 340 70, 340 100, 320 120 C 300 140, 270 140, 250 120 C 230 100, 230 70, 250 50 Z M 210 100 Q 250 150 350 90 M 150 120 Q 200 180 280 160" stroke="currentColor" stroke-width="8" stroke-linecap="round" fill="none"/>
+                        <!-- Simplified geometric representation for elegant vibe -->
+                        <circle cx="280" cy="70" r="6" />
+                        <circle cx="210" cy="130" r="6" />
+                        <circle cx="340" cy="140" r="6" />
+                    </svg>
+                    <h1 class="wish-title" id="greetingTime">Eid Mubarak ✨</h1>
+                    
+                    <div id="wishContent">
+                        <div class="wish-to" id="previewTo" style="display: none;">To ...</div>
+                        <div class="wish-text" id="previewMessage">May this Eid bring joy, peace, and prosperity to you and your family. Eid Mubarak!</div>
+                        <div class="wish-from" id="previewFrom">From ...</div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <button id="downloadImgBtn" class="btn btn-outline">
+                        <i data-lucide="download" style="width: 18px; display: inline-block; vertical-align: text-bottom; margin-right: 5px;"></i> Download Card
+                    </button>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+        
+        // Generate stars
+        const bgElements = document.getElementById('bg-elements');
+        for(let i=0; i<20; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 4 + 2 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 4 + 's';
+            bgElements.appendChild(star);
+        }
+    </script>
+</body>
+</html>

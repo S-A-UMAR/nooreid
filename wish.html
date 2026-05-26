@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>An Eid Wish For You - NoorEid</title>
+    <meta name="description" content="Someone sent you a beautiful Eid wish. Open to see!">
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
+    <!-- Open Graph / Social Sharing Meta Tags -->
+    <meta property="og:title" content="An Eid Wish For You ✨">
+    <meta property="og:description" content="Someone created a beautiful, personalized Eid greeting for you on NoorEid. Open to reveal!">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1590403328405-b0069e2cb928?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+    <meta name="theme-color" content="#D4AF37">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- External Libraries for V2 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        .wish-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .create-own-wrapper {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            box-shadow: 0 0 10px var(--accent-glow);
+            animation: explode 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes explode {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(20); opacity: 0; }
+        }
+    </style>
+    <!-- Google Analytics Stub -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+</head>
+<body data-theme="luxury" dir="ltr">
+    
+    <!-- Language Toggle -->
+    <button id="langToggle" class="btn btn-outline" style="position: absolute; top: 20px; left: 20px; padding: 8px 16px; font-size: 0.9rem; margin: 0; z-index: 10;">عربي</button>
+    
+    <!-- Animated Background Elements -->
+    <div class="bg-elements" id="bg-elements">
+        <div class="moon"></div>
+        <div class="lantern" style="left: 10%;"></div>
+        <div class="lantern" style="right: 15%; animation-delay: 1.5s;"></div>
+    </div>
+
+    <div class="wish-container">
+        
+        <!-- Audio Player Toggle -->
+        <button id="audioToggle" class="btn btn-outline" style="position: absolute; top: 20px; right: 20px; padding: 10px; z-index: 10; border-radius: 50%; width: 45px; height: 45px; margin: 0;">
+            <i data-lucide="music" style="width: 20px;"></i>
+        </button>
+        <audio id="bgAudio" loop preload="auto">
+            <!-- Place your halal nasheed here -->
+            <source src="nasheed.mp3" type="audio/mpeg">
+        </audio>
+
+        <div class="wish-card" id="wishCard">
+            <!-- Subtle pattern overlay -->
+            <div class="card-noise"></div>
+            
+            <!-- Beautiful Arabic Calligraphy SVG -->
+            <svg class="calligraphy-svg" viewBox="0 0 500 200" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 250 50 C 270 30, 300 30, 320 50 C 340 70, 340 100, 320 120 C 300 140, 270 140, 250 120 C 230 100, 230 70, 250 50 Z M 210 100 Q 250 150 350 90 M 150 120 Q 200 180 280 160" stroke="currentColor" stroke-width="8" stroke-linecap="round" fill="none"/>
+                <circle cx="280" cy="70" r="6" />
+                <circle cx="210" cy="130" r="6" />
+                <circle cx="340" cy="140" r="6" />
+            </svg>
+            
+            <h1 class="wish-title" id="greetingTime">Eid Mubarak ✨</h1>
+            
+            <div id="wishContent">
+                <div class="wish-to" id="wishTo">To ...</div>
+                <div class="wish-text" id="wishMessage">Loading wish...</div>
+                <div class="wish-from" id="wishFrom">From ...</div>
+            </div>
+        </div>
+
+        <div class="create-own-wrapper">
+            <button id="downloadImgBtn" class="btn btn-outline" style="margin: 0;">
+                <i data-lucide="download" style="width: 18px; display: inline-block; vertical-align: text-bottom; margin-right: 5px;"></i> <span data-i18n="btn_download">Download Card</span>
+            </button>
+            <a href="index.html" id="createOwnBtn" class="btn btn-primary" style="margin: 0; color: #000;">
+                <span data-i18n="btn_create_own">Create Your Own Wish</span> <i data-lucide="sparkles" style="width: 18px; display: inline-block; vertical-align: text-bottom; margin-left: 5px;"></i>
+            </a>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+        
+        // Generate stars
+        const bgElements = document.getElementById('bg-elements');
+        for(let i=0; i<30; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 4 + 2 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 4 + 's';
+            bgElements.appendChild(star);
+        }
+
+        // Add a subtle firework effect on load for the receiver
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                for(let i=0; i<3; i++) {
+                    const fw = document.createElement('div');
+                    fw.className = 'firework';
+                    fw.style.left = 20 + (Math.random() * 60) + '%';
+                    fw.style.top = 20 + (Math.random() * 40) + '%';
+                    fw.style.animationDelay = (i * 0.3) + 's';
+                    document.getElementById('bg-elements').appendChild(fw);
+                    
+                    // cleanup
+                    setTimeout(() => fw.remove(), 2000 + (i * 300));
+                }
+            }, 800);
+        });
+    </script>
+</body>
+</html>
